@@ -1,4 +1,4 @@
-# LCD-01 • 1.5
+# LCD-01 • 1.6
 
 Launcher Android nativo, desenhado em pixels, sem anúncios ou bibliotecas externas. A única conexão de rede é a atualização manual pelo menu Ajustes.
 
@@ -59,3 +59,7 @@ O fundo continua preenchendo a tela inteira, mas a interface tem margem horizont
 O APK parcial recebe extensão `.apk` para facilitar leitura pelo PackageManager de fabricantes; hash, tamanho, nome de pacote, versionCode superior, nome da versão e certificado da instalação atual continuam obrigatórios. A consulta de certificados usa as formas moderna e legada do Android quando necessário. O caminho principal usa uma sessão `PackageInstaller`, com `base.apk` copiado para o instalador nativo, em vez de depender do resolvedor de intents de arquivo. A confirmação do Android é obrigatória; nada é instalado silenciosamente. O retorno da sessão informa cancelamento, conflito, bloqueio, incompatibilidade, espaço insuficiente e outros erros; se o Android não retornar a confirmação, a interface permite tentar novamente. O instalador alternativo usa `ACTION_INSTALL_PACKAGE` e URI de leitura, e a opção SALVAR APK VERIFICADO permite ao usuário escolher um arquivo de destino pelo seletor de documentos para instalar manualmente. Todas as opções revalidam o APK e respeitam permissões do Android. O download agora informa falhas específicas de tamanho, hash, conexão HTTPS e status HTTP. A tela de atualização é rolável em paisagem. Nenhuma alteração de permissões, assinatura, URL de atualização ou módulos do launcher.
 
 Diagnóstico: a URL pública do APK 1.4 retornou os 127467 bytes esperados e SHA-256 idêntico ao artefato original após redirecionamento ao CDN do GitHub. O arquivo publicado é íntegro. O erro específico no MIUI não foi reproduzido porque não havia dispositivo/emulador Android; a sessão nova e o fluxo alternativo requerem confirmação física.
+
+## 1.6 — Alarme no relógio
+
+Quando o módulo ALARME está ativado nos ajustes, um sininho 1-bit aparece no canto do relógio: contorno quando não há horário programado, preenchido quando há alarme futuro. Tocar no sininho abre diretamente a tela de alarme. O atalho duplicado no rodapé foi removido; Arquivos e Notas continuam opcionais. Se ALARME estiver desativado nos ajustes, não há sininho nem execução adicional. A geometria reserva espaço para o símbolo e área de toque de aproximadamente 45 dp, adaptando o relógio a telas horizontais menores. O atualizador, permissões e assinatura da versão anterior permanecem iguais.
