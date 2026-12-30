@@ -1,4 +1,4 @@
-# LCD-01 • 1.4
+# LCD-01 • 1.5
 
 Launcher Android nativo, desenhado em pixels, sem anúncios ou bibliotecas externas. A única conexão de rede é a atualização manual pelo menu Ajustes.
 
@@ -53,3 +53,9 @@ Teste desta versão: compilação, estrutura, manifesto, assinatura original e m
 ## 1.4 — Áreas seguras e espaçamento
 
 O fundo continua preenchendo a tela inteira, mas a interface tem margem horizontal, margem inferior para cantos arredondados e área segura adicional para o recorte da câmera. Em Android 12+ a margem considera o raio dos cantos quando informado pelo sistema. Em modo imersivo a margem inferior é de pelo menos 19 dp, além do espaço interno do botão, e o rodapé tem botões mais altos. Os rótulos mantêm a forma completa quando há espaço e só usam nomes curtos em telas muito estreitas. Os atalhos opcionais têm uma divisão e área de toque maiores; favoritos aproveitam melhor a altura sem mudar a estrutura. A mesma margem se aplica às telas de apps, ajustes, avisos e módulos, inclusive atualização e orientação horizontal. Nenhuma preferência, assinatura, permissão ou mecanismo de atualização alterados.
+
+## 1.5 — Correção de compatibilidade do atualizador
+
+O APK parcial recebe extensão `.apk` para facilitar leitura pelo PackageManager de fabricantes; hash, tamanho, nome de pacote, versionCode superior, nome da versão e certificado da instalação atual continuam obrigatórios. A consulta de certificados usa as formas moderna e legada do Android quando necessário. O caminho principal usa uma sessão `PackageInstaller`, com `base.apk` copiado para o instalador nativo, em vez de depender do resolvedor de intents de arquivo. A confirmação do Android é obrigatória; nada é instalado silenciosamente. O retorno da sessão informa cancelamento, conflito, bloqueio, incompatibilidade, espaço insuficiente e outros erros; se o Android não retornar a confirmação, a interface permite tentar novamente. O instalador alternativo usa `ACTION_INSTALL_PACKAGE` e URI de leitura, e a opção SALVAR APK VERIFICADO permite ao usuário escolher um arquivo de destino pelo seletor de documentos para instalar manualmente. Todas as opções revalidam o APK e respeitam permissões do Android. O download agora informa falhas específicas de tamanho, hash, conexão HTTPS e status HTTP. A tela de atualização é rolável em paisagem. Nenhuma alteração de permissões, assinatura, URL de atualização ou módulos do launcher.
+
+Diagnóstico: a URL pública do APK 1.4 retornou os 127467 bytes esperados e SHA-256 idêntico ao artefato original após redirecionamento ao CDN do GitHub. O arquivo publicado é íntegro. O erro específico no MIUI não foi reproduzido porque não havia dispositivo/emulador Android; a sessão nova e o fluxo alternativo requerem confirmação física.
