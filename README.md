@@ -1,4 +1,4 @@
-# LCD-01 • 1.8
+# LCD-01 • 1.9
 
 Launcher Android nativo, desenhado em pixels, sem anúncios ou bibliotecas externas. A única conexão de rede é a atualização manual pelo menu Ajustes.
 
@@ -75,3 +75,11 @@ O slider usa a transferência perceptual HLG bidirecional do Android 10, em vez 
 Avisos individuais (em vez de agrupados), deslize para a esquerda para dispensar somente notificações que o Android diz serem dispensáveis; as persistentes não são canceladas. Deslize para a direita para abrir a ação original da notificação quando disponível. Toque expande/recolhe título e texto que o Android fornece, sem abrir aplicativo; deslize verticalmente para rolar mesmo o texto expandido. Pressionar e segurar abre um menu alternativo. A tela expõe ações de acessibilidade para os avisos visíveis. Textos expandidos ficam em memória apenas durante a visualização e não são gravados; conteúdo não exibido se o aparelho está bloqueado.
 
 Na home, os módulos opcionais Arquivos à esquerda e Notas à direita aparecem como abas com ícones 1-bit. Toque ou deslize a home em direção ao módulo (dedo para a direita abre Arquivos; dedo para a esquerda abre Notas), sem roubar os gestos verticais. A engrenagem de Ajustes fica no topo direito da faixa segura, acima da bateria; quando essa faixa não existe, o botão Ajustes continua na barra inferior. Sem novas permissões.
+
+## 1.9 — Sentido da aba Arquivos
+
+Ao tocar a aba Arquivos ou deslizar a home para a direita, a tela Arquivos entra pela esquerda e a home sai pela direita. Ao retornar da raiz (pelo botão LCD ou Voltar), Arquivos sai pela esquerda e a home entra pela direita. Usa apenas quatro translações nativas curtas de 180 ms, sem nova animação contínua ou trabalho em segundo plano. Notas, alarme, gestos e demais funções ficam inalterados.
+
+As abas laterais de Arquivos e Notas agora são quadrados de contorno com três lados, espelhados, abertos para a borda útil da tela. Ficam inteiramente nas margens preexistentes, sem reduzir a largura do relógio ou dos favoritos. A área de toque é maior na vertical, sem sobrepor os cartões; o gesto horizontal continua disponível na home inteira, sem excluir gestos do Android.
+
+Correção de brilho MIUI: a documentação oficial da Xiaomi informa que versões Android P–S podem usar níveis de brilho bruto acima de 255 (1023, 2047, 4095 ou 8192, conforme tela). A versão anterior limitava a leitura/escrita a 255. A nova versão aceita valores estendidos documentados quando informados pelos recursos de um Xiaomi Android P–S (ou confirmados por leitura estendida); também aprende, temporariamente, valores maiores que 255 realmente lidos da configuração do sistema; o máximo exato pode ser salvo explicitamente em Ajustes > Calibrar brilho, após colocar o controle original do Android no máximo e desligar o brilho automático e economia de bateria. O diálogo exibe o valor bruto lido e os recursos do aparelho. A calibração é local, não altera o brilho, é reversível por Restaurar padrão e mantém mínimo positivo. Não usa reflexão ou APIs privadas. A prévia de janela é desativada enquanto a faixa estendida ainda não foi calibrada, para evitar divergência. Fonte: https://dev.mi.com/xiaomihyperos/documentation/detail?pId=1633 .
