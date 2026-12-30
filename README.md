@@ -1,4 +1,4 @@
-# LCD-01 • 1.6
+# LCD-01 • 1.7
 
 Launcher Android nativo, desenhado em pixels, sem anúncios ou bibliotecas externas. A única conexão de rede é a atualização manual pelo menu Ajustes.
 
@@ -63,3 +63,7 @@ Diagnóstico: a URL pública do APK 1.4 retornou os 127467 bytes esperados e SHA
 ## 1.6 — Alarme no relógio
 
 Quando o módulo ALARME está ativado nos ajustes, um sininho 1-bit aparece no canto do relógio: contorno quando não há horário programado, preenchido quando há alarme futuro. Tocar no sininho abre diretamente a tela de alarme. O atalho duplicado no rodapé foi removido; Arquivos e Notas continuam opcionais. Se ALARME estiver desativado nos ajustes, não há sininho nem execução adicional. A geometria reserva espaço para o símbolo e área de toque de aproximadamente 45 dp, adaptando o relógio a telas horizontais menores. O atualizador, permissões e assinatura da versão anterior permanecem iguais.
+
+## 1.7 — Controle de brilho no topo
+
+Na faixa superior livre do modo imersivo em retrato, o sol e slider 1-bit aparecem exclusivamente do lado esquerdo, até antes do recorte da câmera. O controle só aparece se houver espaço suficiente; a borda física superior fica livre para o gesto do sistema. Toque ou arraste horizontalmente e solte para definir o brilho do Android; arrastar verticalmente não altera brilho. A prévia durante o arraste usa apenas a janela, se já autorizado e modo manual; a escrita global ocorre uma única vez na soltura. A permissão especial `WRITE_SETTINGS` é solicitada somente quando o usuário tenta ajustar o brilho, e a mudança do brilho automático para manual exige confirmação explícita. Não há polling, serviço ou trabalho de brilho em segundo plano; as alterações externas são observadas somente enquanto o launcher está visível. O atualizador, alarme e demais módulos permanecem inalterados.
