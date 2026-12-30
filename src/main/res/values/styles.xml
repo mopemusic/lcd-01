@@ -1,0 +1,11 @@
+<resources>
+    <style name="LCDTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#A9D38C</item>
+        <item name="android:colorAccent">#203723</item>
+        <item name="android:statusBarColor">#A9D38C</item>
+        <item name="android:navigationBarColor">#A9D38C</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+</resources>
