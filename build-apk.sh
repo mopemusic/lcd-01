@@ -19,7 +19,7 @@ if [ ! -f .signing/keystore.p12 ]; then
   umask 077; python -c 'import secrets;print(secrets.token_urlsafe(30))' > .signing/password
   keytool -genkeypair -keystore .signing/keystore.p12 -storetype PKCS12 -storepass:file .signing/password -keypass:file .signing/password -keyalg RSA -keysize 2048 -validity 10000 -alias lcd -dname "CN=LCD-01 Launcher,O=LCD-01"
 fi
-OUT="dist/LCD-01-v1.7.apk"
+OUT="dist/LCD-01-v1.8.apk"
 "$TOOLS/apksigner" sign --ks .signing/keystore.p12 --ks-pass file:.signing/password --ks-key-alias lcd --out "$OUT" build/aligned.apk
 "$TOOLS/apksigner" verify --verbose --print-certs "$OUT"
 "$TOOLS/zipalign" -c 4 "$OUT"

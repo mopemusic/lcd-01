@@ -1,4 +1,4 @@
-# LCD-01 • 1.7
+# LCD-01 • 1.8
 
 Launcher Android nativo, desenhado em pixels, sem anúncios ou bibliotecas externas. A única conexão de rede é a atualização manual pelo menu Ajustes.
 
@@ -67,3 +67,11 @@ Quando o módulo ALARME está ativado nos ajustes, um sininho 1-bit aparece no c
 ## 1.7 — Controle de brilho no topo
 
 Na faixa superior livre do modo imersivo em retrato, o sol e slider 1-bit aparecem exclusivamente do lado esquerdo, até antes do recorte da câmera. O controle só aparece se houver espaço suficiente; a borda física superior fica livre para o gesto do sistema. Toque ou arraste horizontalmente e solte para definir o brilho do Android; arrastar verticalmente não altera brilho. A prévia durante o arraste usa apenas a janela, se já autorizado e modo manual; a escrita global ocorre uma única vez na soltura. A permissão especial `WRITE_SETTINGS` é solicitada somente quando o usuário tenta ajustar o brilho, e a mudança do brilho automático para manual exige confirmação explícita. Não há polling, serviço ou trabalho de brilho em segundo plano; as alterações externas são observadas somente enquanto o launcher está visível. O atualizador, alarme e demais módulos permanecem inalterados.
+
+## 1.8 — Brilho e navegação dos avisos
+
+O slider usa a transferência perceptual HLG bidirecional do Android 10, em vez de mapear o brilho bruto linearmente: a posição acompanha o valor Android após mudanças externas. A faixa de brilho tenta ler mínimo/máximo dos recursos de configuração do aparelho e usa a faixa pública 1–255 quando esses recursos não estão disponíveis, sem APIs privilegiadas ou reflexão; não usa zero. MIUI pode alterar os limites ou a curva, portanto a equivalência exata com a gaveta Xiaomi precisa de teste no aparelho. Observação de mudanças somente enquanto launcher visível, permissão e consentimento de modo manual continuam iguais. Referência: Android Open Source Project, `packages/SettingsLib/src/com/android/settingslib/display/BrightnessUtils.java` (Android 10, Apache 2.0).
+
+Avisos individuais (em vez de agrupados), deslize para a esquerda para dispensar somente notificações que o Android diz serem dispensáveis; as persistentes não são canceladas. Deslize para a direita para abrir a ação original da notificação quando disponível. Toque expande/recolhe título e texto que o Android fornece, sem abrir aplicativo; deslize verticalmente para rolar mesmo o texto expandido. Pressionar e segurar abre um menu alternativo. A tela expõe ações de acessibilidade para os avisos visíveis. Textos expandidos ficam em memória apenas durante a visualização e não são gravados; conteúdo não exibido se o aparelho está bloqueado.
+
+Na home, os módulos opcionais Arquivos à esquerda e Notas à direita aparecem como abas com ícones 1-bit. Toque ou deslize a home em direção ao módulo (dedo para a direita abre Arquivos; dedo para a esquerda abre Notas), sem roubar os gestos verticais. A engrenagem de Ajustes fica no topo direito da faixa segura, acima da bateria; quando essa faixa não existe, o botão Ajustes continua na barra inferior. Sem novas permissões.
