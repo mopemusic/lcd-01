@@ -1,4 +1,4 @@
-# LCD-01 • 1.3
+# LCD-01 • 1.4
 
 Launcher Android nativo, desenhado em pixels, sem anúncios ou bibliotecas externas. A única conexão de rede é a atualização manual pelo menu Ajustes.
 
@@ -49,3 +49,7 @@ Em Ajustes > Buscar atualização, o aplicativo consulta uma vez a última relea
 SDK Android 8+; nenhuma biblioteca de terceiros. Para compilar em outro ambiente, configure `ANDROID_BUILD_TOOLS` (diretório com aapt2/d8/apksigner/zipalign), `ANDROID_PLATFORM_JAR` (android.jar da API 35), `ECJ_JAR` (Eclipse Java Compiler). A chave de release existente precisa ser fornecida localmente em `.signing/`; uma chave nova gera um APK independente que não pode atualizar as versões oficiais.
 
 Teste desta versão: compilação, estrutura, manifesto, assinatura original e metadados de release verificados. A consulta API real depende de a release estar publicada; a instalação via Package Installer e a aparência MIUI ainda requerem teste físico.
+
+## 1.4 — Áreas seguras e espaçamento
+
+O fundo continua preenchendo a tela inteira, mas a interface tem margem horizontal, margem inferior para cantos arredondados e área segura adicional para o recorte da câmera. Em Android 12+ a margem considera o raio dos cantos quando informado pelo sistema. Em modo imersivo a margem inferior é de pelo menos 19 dp, além do espaço interno do botão, e o rodapé tem botões mais altos. Os rótulos mantêm a forma completa quando há espaço e só usam nomes curtos em telas muito estreitas. Os atalhos opcionais têm uma divisão e área de toque maiores; favoritos aproveitam melhor a altura sem mudar a estrutura. A mesma margem se aplica às telas de apps, ajustes, avisos e módulos, inclusive atualização e orientação horizontal. Nenhuma preferência, assinatura, permissão ou mecanismo de atualização alterados.
