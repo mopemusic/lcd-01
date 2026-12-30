@@ -1,0 +1,10 @@
+.signing/
+build/
+dist/
+*.idsig
+*.p12
+*.jks
+*.keystore
+*.key
+*.pem
+.env*
