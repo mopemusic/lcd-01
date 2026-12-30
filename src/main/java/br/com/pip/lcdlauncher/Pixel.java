@@ -44,6 +44,8 @@ final class Pixel {
         if(value==null)return "";String s=NORMAL.get(value);if(s!=null)return s;
         s=MARKS.matcher(Normalizer.normalize(value,Normalizer.Form.NFD)).replaceAll("").toUpperCase(Locale.ROOT);NORMAL.put(value,s);return s;
     }
+    static String cleanTransient(String value){return MARKS.matcher(Normalizer.normalize(value==null?"":value,Normalizer.Form.NFD)).replaceAll("").toUpperCase(Locale.ROOT);}
+    static void drawTransient(Canvas c,Paint p,String text,int x,int y,int k,int maxW){String s=cleanTransient(text);int fit=Math.max(0,(maxW+k)/(6*k));if(s.length()>fit)s=s.substring(0,fit);for(int n=0;n<s.length();n++){char ch=s.charAt(n);long g=ch<128?GLYPHS[ch]:GLYPHS['?'];if(ch!=' '&&g==0)g=GLYPHS['?'];for(int row=0;row<7;row++){int bits=(int)(g>>(row*5))&31;for(int col=0;col<5;col++)if((bits&(16>>col))!=0)c.drawRect(x+(n*6+col)*k,y+row*k,x+(n*6+col+1)*k,y+(row+1)*k,p);}}}
     static int width(String s,int k) { return Math.max(0,(clean(s).length()*6-1)*k); }
     static void clear(){TEXT.evictAll();NORMAL.evictAll();}
     static void draw(Canvas c,Paint p,String text,float x,float y,int k,int maxW) {
