@@ -44,7 +44,8 @@ public final class ToolActivity extends Activity {
     @Override public void onResume(){super.onResume();if("alarm".equals(mode)&&root!=null)showAlarm();}
     @Override public void onPause(){if(chapters!=null)persistNotes();super.onPause();}
     @Override public void onDestroy(){dead=true;clearInsetListener();if(chapters!=null)persistNotes();handler.removeCallbacksAndMessages(null);super.onDestroy();}
-    @Override public void onBackPressed(){if("files".equals(mode)&&dirs.size()>1){up();return;}super.onBackPressed();}
+    @Override public void onBackPressed(){if("files".equals(mode)){if(dirs.size()>1)up();else finish();return;}super.onBackPressed();}
+    @Override public void finish(){super.finish();if("files".equals(mode))overridePendingTransition(R.anim.lcd_enter_right,R.anim.lcd_exit_left);}
     private void flags(){LCDWindow.apply(this,bg,reverse,immersive);}
     @Override public void onConfigurationChanged(android.content.res.Configuration config){super.onConfigurationChanged(config);flags();View v=getWindow().getDecorView();v.requestApplyInsets();}
     private void padTool(View v,WindowInsets insets){android.graphics.Rect cut=LCDWindow.contentSafe(insets,immersive,getResources().getDisplayMetrics().density);int bottom=cut.bottom;if(immersive){if(Build.VERSION.SDK_INT>=30&&insets!=null&&insets.isVisible(WindowInsets.Type.ime()))bottom=Math.max(bottom,insets.getInsets(WindowInsets.Type.ime()).bottom);else if(Build.VERSION.SDK_INT<30){android.graphics.Rect frame=new android.graphics.Rect();v.getWindowVisibleDisplayFrame(frame);int[] at=new int[2];v.getLocationOnScreen(at);int overlap=Math.max(0,at[1]+v.getHeight()-frame.bottom);if(overlap>dp(70))bottom=Math.max(bottom,overlap);}}int l=dp(2)+cut.left,t=dp(2)+cut.top,r=dp(2)+cut.right,b=dp(3)+bottom;if(v.getPaddingLeft()!=l||v.getPaddingTop()!=t||v.getPaddingRight()!=r||v.getPaddingBottom()!=b)v.setPadding(l,t,r,b);}
